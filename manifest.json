@@ -2,7 +2,7 @@
   "name": "Memory Game",
   "short_name": "Memory",
   "description": "Atminties kortelių žaidimas",
-  "start_url": "./memory.html",
+  "start_url": "./",
   "display": "standalone",
   "background_color": "#edeaf8",
   "theme_color": "#edeaf8",
