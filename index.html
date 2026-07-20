@@ -274,11 +274,11 @@ body {
 
 /* Wrong shake */
 @keyframes wrongShake {
-  0%,100% { transform: translateX(0); }
-  20%  { transform: translateX(-7px); }
-  40%  { transform: translateX(7px); }
-  60%  { transform: translateX(-4px); }
-  80%  { transform: translateX(4px); }
+  0%,100% { transform: rotateY(180deg) translateX(0); }
+  20%  { transform: rotateY(180deg) translateX(-7px); }
+  40%  { transform: rotateY(180deg) translateX(7px); }
+  60%  { transform: rotateY(180deg) translateX(-4px); }
+  80%  { transform: rotateY(180deg) translateX(4px); }
 }
 .card.wrong .card-inner {
   animation: wrongShake 0.38s ease;
