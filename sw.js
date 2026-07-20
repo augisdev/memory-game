@@ -1,5 +1,5 @@
-const CACHE = 'memory-v1';
-const ASSETS = ['./memory.html', './manifest.json'];
+const CACHE = 'memory-v2';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
