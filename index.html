@@ -223,8 +223,13 @@ body {
   line-height: 1;
 }
 /* Force hide gradient face when flipped — iOS Safari backface-visibility fix */
+.card-hidden {
+  visibility: visible;
+  transition: visibility 0s linear 0.21s;
+}
 .card.flipped .card-hidden {
   visibility: hidden;
+  transition: visibility 0s linear 0s;
 }
 /* Matched cards: go completely flat, JS replaces card-hidden content with emoji */
 .card.matched .card-inner {
@@ -236,6 +241,8 @@ body {
   box-shadow: var(--glow-match) !important;
   overflow: visible;
   font-size: clamp(2.4em, 8vw, 3.2em);
+  visibility: visible !important;
+  transition: none !important;
 }
 .card.matched .card-shown {
   display: none;
@@ -276,8 +283,9 @@ body {
 .card.wrong .card-inner {
   animation: wrongShake 0.38s ease;
 }
-.card.wrong .card-hidden {
-  background: linear-gradient(145deg, #ff8fa3, #f87171) !important;
+.card.wrong .card-shown {
+  background: #ffe1e4 !important;
+  box-shadow: inset 0 0 0 2px #f87171 !important;
 }
 
 /* ── BOTTOM BAR ── */
