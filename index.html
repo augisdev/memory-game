@@ -114,6 +114,15 @@ body {
   0%,100% { box-shadow: 0 4px 18px rgba(255,107,53,0.3); }
   50% { box-shadow: 0 4px 28px rgba(255,107,53,0.55); }
 }
+/* Hot streak (>=3): add a gentle scale pulse on top of the glow */
+@keyframes streakScale {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.08); }
+}
+.badge.streak.hot {
+  animation: streakPulse 1.5s ease-in-out infinite,
+             streakScale 1.2s ease-in-out infinite;
+}
 
 /* ── TITLE ── */
 .title-block {
@@ -246,6 +255,10 @@ body {
 }
 .card.matched .card-shown {
   display: none;
+}
+/* Hot-streak match (streak >= 3): warm golden ring instead of the usual pink glow */
+.card.matched.hot .card-hidden {
+  box-shadow: 0 0 0 3px #fbbf24, 0 8px 30px rgba(245,158,11,0.5) !important;
 }
 
 /* Hover lift (non-touch) */
@@ -667,11 +680,14 @@ function initGame(n) {
   grid.style.gridTemplateColumns = `repeat(${cols(n)}, 1fr)`;
   grid.innerHTML = '';
 
+  // Wave entrance: smaller step on bigger boards so the wave stays snappy
+  const stagger = n > 16 ? 18 : 25;
+
   deck.forEach((emoji, i) => {
     const card = document.createElement('div');
     card.className = 'card';
     card.dataset.emoji = emoji;
-    card.style.animationDelay = `${i * 0.038}s`;
+    card.style.animationDelay = `${i * stagger}ms`;
     card.innerHTML = `
       <div class="card-inner">
         <div class="card-hidden"><span class="q">?</span></div>
@@ -707,6 +723,7 @@ function onFlip(card) {
       // ✅ MATCH
       streak++;
       updateStreak();
+      const hot = streak >= 3;
       setTimeout(() => {
         [a, b].forEach(card => {
           // Swap card-hidden to show emoji — bypasses all 3D backface issues
@@ -714,6 +731,7 @@ function onFlip(card) {
             `<span style="line-height:1">${card.dataset.emoji}</span>`;
           card.classList.remove('flipped');
           card.classList.add('matched');
+          if (hot) card.classList.add('hot');
         });
         matchedSet.add(a).add(b);
         flippedEls = [];
@@ -744,8 +762,11 @@ function updateStreak() {
   if (streak >= 2) {
     badge.style.display = 'flex';
     document.getElementById('streakVal').textContent = streak;
+    // Extra scale pulse once the streak is genuinely hot; stops when broken
+    badge.classList.toggle('hot', streak >= 3);
   } else {
     badge.style.display = 'none';
+    badge.classList.remove('hot');
   }
 }
 
